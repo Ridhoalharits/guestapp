@@ -1,0 +1,18 @@
+.git
+.gitignore
+.next
+node_modules
+npm-debug.log*
+
+# env files — never bake secrets into the image
+.env
+.env.*
+
+# dev/docs
+README.md
+DEPLOY.md
+*.md
+
+Dockerfile
+docker-compose.yml
+.dockerignore

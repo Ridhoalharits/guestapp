@@ -1,0 +1,32 @@
+import { NextResponse, type NextRequest } from "next/server"
+import { createSupabaseMiddlewareClient } from "./lib/supabase-server"
+
+export async function proxy(request: NextRequest) {
+  const { supabase, response } = createSupabaseMiddlewareClient(request)
+
+  const {
+    data: { session },
+  } = await supabase.auth.getSession()
+
+  if (!session) {
+    return NextResponse.redirect(new URL("/", request.url))
+  }
+
+  // Check admin role
+  const { data: roleData } = await supabase
+    .from("user_roles")
+    .select("role")
+    .eq("user_id", session.user.id)
+    .single()
+
+  if (roleData?.role !== "superadmin") {
+    await supabase.auth.signOut()
+    return NextResponse.redirect(new URL("/?error=unauthorized", request.url))
+  }
+
+  return response
+}
+
+export const config = {
+  matcher: ["/events/:path*"],
+}
