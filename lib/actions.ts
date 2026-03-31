@@ -92,9 +92,11 @@ export async function getEventById(id: string): Promise<Event | null> {
 
 export async function createEvent(formData: EventFormData): Promise<Event> {
   const supabase = getSupabase()
+  const { data: { user }, error: authError } = await supabase.auth.getUser()
+  if (!user || authError) throw new Error("Not authenticated")
   const { data, error } = await supabase
     .from("events")
-    .insert([formData])
+    .insert([{ ...formData, created_by: user.id }])
     .select()
     .single()
   if (error) throw error

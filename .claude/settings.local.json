@@ -3,7 +3,13 @@
     "allow": [
       "Bash(npm install:*)",
       "Bash(npx shadcn@latest add dropdown-menu)",
-      "Bash(ls:*)"
+      "Bash(ls:*)",
+      "Bash(grep -E \"\\\\.\\(ts|tsx|js|jsx\\)$\")",
+      "Bash(find /Users/ridhoalharits/Documents/Development Room/GuestList/guestlist/guestlistv2 -path ./node_modules -prune -o -type f -name *actions* -print)",
+      "Bash(grep -E \"\\\\.\\(ts|tsx\\)$\")",
+      "Bash(grep \"\\\\.ts$\")",
+      "Bash(grep -r \"guestID\\\\|CREATE TABLE\" '/Users/ridhoalharits/Documents/Development Room/GuestList/guestlist/guestlistv2' --include=*.md --include=*.sql)",
+      "Bash(grep -r \"id:\\\\|guestID:\\\\|pax:\\\\|isCheckIn:\" '/Users/ridhoalharits/Documents/Development Room/GuestList/guestlist/guestlistv2' --include=*.ts --include=*.tsx)"
     ]
   }
 }

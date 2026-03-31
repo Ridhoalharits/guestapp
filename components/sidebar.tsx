@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import { useEffect, useState } from "react"
 import { usePathname, useRouter } from "next/navigation"
 import { cn } from "@/lib/utils"
 import { getSupabase } from "@/lib/supabase"
@@ -14,6 +15,13 @@ interface SidebarProps {
 export function Sidebar({ eventId, eventName }: SidebarProps) {
   const pathname = usePathname()
   const router = useRouter()
+  const [userEmail, setUserEmail] = useState<string | null>(null)
+
+  useEffect(() => {
+    getSupabase().auth.getUser().then(({ data: { user } }) => {
+      setUserEmail(user?.email ?? null)
+    })
+  }, [])
 
   const navItems = [
     { label: "Check In", href: `/events/${eventId}/checkin` },
@@ -61,6 +69,12 @@ export function Sidebar({ eventId, eventName }: SidebarProps) {
         ))}
       </nav>
 
+      {userEmail && (
+        <div className="px-3 py-2 mb-1">
+          <p className="text-xs text-muted-foreground">Logged in as</p>
+          <p className="text-xs font-medium text-gray-700 truncate" title={userEmail}>{userEmail}</p>
+        </div>
+      )}
       <Button
         variant="ghost"
         className="w-full justify-start text-red-600 hover:text-red-700 hover:bg-red-50"

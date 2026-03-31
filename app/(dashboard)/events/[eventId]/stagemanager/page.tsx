@@ -5,6 +5,7 @@ import { useParams } from "next/navigation"
 import type { Guest } from "@/lib/types"
 import { getGuests, formatCheckInTime } from "@/lib/actions"
 import { getSupabase } from "@/lib/supabase"
+import type { RealtimePostgresChangesPayload } from "@supabase/supabase-js"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent } from "@/components/ui/card"
 
@@ -49,7 +50,7 @@ export default function StageManagerPage() {
           table: "guestlist",
           filter: `event_id=eq.${eventId}`,
         },
-        (payload) => {
+        (payload: RealtimePostgresChangesPayload<Guest>) => {
           const updated = payload.new as Guest
           const previous = payload.old as Partial<Guest>
 

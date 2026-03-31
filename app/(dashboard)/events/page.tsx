@@ -50,6 +50,13 @@ export default function EventsPage() {
   const [deleteConfirm, setDeleteConfirm] = useState<Event | null>(null)
   const [submitting, setSubmitting] = useState(false)
   const [sorting, setSorting] = useState<SortingState>([])
+  const [userEmail, setUserEmail] = useState<string | null>(null)
+
+  useEffect(() => {
+    getSupabase().auth.getUser().then(({ data: { user } }) => {
+      setUserEmail(user?.email ?? null)
+    })
+  }, [])
 
   const [form, setForm] = useState<EventFormData>({ name: "", date: "", description: "" })
 
@@ -213,7 +220,13 @@ export default function EventsPage() {
     <div className="max-w-4xl mx-auto py-8 px-6">
       <div className="flex items-center justify-between mb-8">
         <h1 className="text-2xl font-bold">E-Guest List</h1>
-        <div className="flex gap-2">
+        <div className="flex items-center gap-3">
+          {userEmail && (
+            <div className="text-right">
+              <p className="text-xs text-muted-foreground">Logged in as</p>
+              <p className="text-sm font-medium text-gray-700">{userEmail}</p>
+            </div>
+          )}
           <Button onClick={openCreate}>Create Event</Button>
           <Button
             variant="ghost"

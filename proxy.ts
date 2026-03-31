@@ -5,10 +5,11 @@ export async function proxy(request: NextRequest) {
   const { supabase, response } = createSupabaseMiddlewareClient(request)
 
   const {
-    data: { session },
-  } = await supabase.auth.getSession()
+    data: { user },
+    error,
+  } = await supabase.auth.getUser()
 
-  if (!session) {
+  if (!user || error) {
     return NextResponse.redirect(new URL("/", request.url))
   }
 
@@ -16,7 +17,7 @@ export async function proxy(request: NextRequest) {
   const { data: roleData } = await supabase
     .from("user_roles")
     .select("role")
-    .eq("user_id", session.user.id)
+    .eq("user_id", user.id)
     .single()
 
   if (roleData?.role !== "superadmin") {
